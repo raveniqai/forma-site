@@ -37,6 +37,10 @@ Garmin data is part of Forma Power. Apple Health is optional and read-only. Revi
 
 Nothing derived from your watch is ever sent to an AI service.
 
+## Show details opens Train or Progress
+
+Tapping **Show details** on a new best, weigh-in, body-fat or sleep note opens **Train** or **Progress** so you can see the related details.
+
 ## iCloud backup is not catching up
 
 Open **Settings > Data & backup** and read the backup status.

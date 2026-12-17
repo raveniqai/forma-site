@@ -8,6 +8,8 @@ order: 10
 
 The quickest way to log food is to tell the coach. Speak when that is convenient, or type the same words on the coach screen.
 
+![Log food by speaking or typing on the coach screen](app-log-food.png)
+
 ## Start with the meal and food
 
 Say or type `log breakfast 107 g cucumber`.

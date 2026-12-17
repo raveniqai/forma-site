@@ -27,6 +27,12 @@ The coach can read answers aloud. Use this when listening is easier than reading
 
 You remain in control of when to use voice and when to read silently. Voice output does not change where your speech is recognised.
 
+## Choose the voice language by words
+
+Say or type `speak Turkish` to set the voice language to Turkish. Only languages installed for on-device speech are available.
+
+This request has **Undo**.
+
 ## What online AI changes
 
 Forma Core keeps everything on your phone. Forma Power adds optional online AI help for free-form questions, meal ideas, meal photos and meal descriptions.

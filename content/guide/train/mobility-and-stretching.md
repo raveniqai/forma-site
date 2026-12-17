@@ -22,9 +22,33 @@ You do not need to rush from your last movement straight back into a busy day.
 
 ## During a desk-bound day
 
-Say `desk reset` when you have been sitting and want a short break. It can be a small pause even when a full session does not fit.
+Say `desk reset` when you have been sitting and want a short break. The desk reset shows shaded drawings of a person with a face, hair and clothes. The muscle being stretched glows.
+
+![Desk reset drawings with the muscles being stretched highlighted](app-desk.png)
+
+The desk reset includes:
+
+- Neck rotations.
+- Side neck tilt.
+- Seated torso turns.
+- Cat-cow.
+- Hip flexor shifts.
+- Wrist circles.
+- Wrist flexor stretch.
+- Shoulder circles.
+
+To take a desk reset:
+
+1. Say or type `desk reset` on the coach screen.
+2. Follow the drawings and keep each movement comfortable.
 
 You can also ask for `stretch` on its own. Keep it comfortable and work within what feels right for you.
+
+## Breathing
+
+The breathing view shows lungs inside the body, with the diaphragm dropping as you breathe in.
+
+For box breathing, a dot travels round a square, with the seconds counted beside it. Follow the dot and the count.
 
 ## Keep the request in context
 

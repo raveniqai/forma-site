@@ -6,13 +6,19 @@ order: 40
 
 # When equipment is taken
 
-A busy gym does not have to end the session. When the equipment you expected to use is occupied, ask the coach `equipment taken?`.
+A busy gym does not have to end the session. Ask the coach for a swap when the equipment you expected to use is occupied.
 
 ## Ask while you are there
 
 Use the coach screen on your phone. You can speak if your hands are full, or type if the gym is loud.
 
-Give the coach the context it asks for. Keep the request about what is available to you right now.
+1. Say or type `equipment taken?`.
+2. Give the coach the context it asks for. Keep the request about what is available to you right now.
+3. Read the swap list and choose an alternative.
+
+## Read the swap list
+
+The swap list puts the closest lift first. This is the lift with the same movement and muscles. The better-rated lift comes next.
 
 ## Use what you know about your training space
 
@@ -29,5 +35,6 @@ Forma gives information, not medical advice. Ask a qualified professional about 
 ## Related
 
 - [Start a training session](/guide/train/todays-session/)
+- [Exercise library and pictures](/guide/train/exercise-library-and-pictures/)
 - [Training where you are](/guide/train/plate-calculator/)
 - [Training when your week changes](/guide/train/the-rest-timer/)

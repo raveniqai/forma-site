@@ -32,6 +32,8 @@ The coach can answer direct questions about the same part of your life. Try:
 
 Use the coach when you want words and context. Use a chart when you want to see the shape over time.
 
+![The coach draws a chart of your protein over the logged days](app-chart.png)
+
 ## Open Reports
 
 1. Open the grid menu at the top right of the coach screen.
@@ -40,6 +42,8 @@ Use the coach when you want words and context. Use a chart when you want to see 
 4. Look at your on-track card below it.
 
 The on-track card brings together your **fitness score**, **weight**, **muscle progress** and **body trends**.
+
+![Reports brings the coach summary and your on-track card together](app-reports.png)
 
 ## Open the full Progress screen
 
