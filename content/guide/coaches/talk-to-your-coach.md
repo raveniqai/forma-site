@@ -59,6 +59,10 @@ Use the name of the lift you want to check. Trends become more useful as you bui
 - `why is my calorie target what it is`
 - `am I on track`
 
+The coach can explain how it set your calorie and protein targets when you ask why.
+
+![Asking why shows how the coach set your calorie and protein targets](app-ask-why.png)
+
 Reports brings your fitness score, weight, muscle progress and body trends together on the on-track card.
 
 ## Look for the wider picture
@@ -76,6 +80,18 @@ Start with a question you care about. An experiment is a way to look at your own
 - `sync my watch`
 
 To review or remove saved coach memories, open **Settings**, then **Data & backup**, then **What the coach remembers**.
+
+## Change voice and Apple Health by words
+
+You can say or type these requests on the coach screen:
+
+- `speak Turkish` sets the voice language to Turkish. Only languages installed for on-device speech are available.
+- `pause Apple Health sync` pauses Apple Health sync.
+- `resume Apple Health` resumes Apple Health sync.
+
+Each request has **Undo**.
+
+Connecting Health, sharing data online, purchases and deleting data stay in **Settings**.
 
 ## When you want more open-ended help
 

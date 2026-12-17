@@ -14,11 +14,22 @@ Forma can use permitted Health information without changing the records in Apple
 
 You can use Forma without connecting Apple Health. Talking to the coach, typing logs and using the main app do not depend on it.
 
+## Pause or resume sync by words
+
+1. Open the coach screen.
+2. Say or type `pause Apple Health sync` or `resume Apple Health`, depending on what you want to do.
+
+Each request has **Undo**. Connecting Health stays in **Settings**.
+
 ## Recovery and body numbers
 
 Health data can add context to the numbers you already see in Forma. The home strip includes weight, sleep, HRV and resting heart rate, and each opens a chart when tapped.
 
 You can also ask questions such as `how did I sleep this week`, `resting heart rate this month` and `show my body fat`.
+
+## Heart rate during a run
+
+Run heart-rate zones read heart rate from Apple Health. See [Running with heart rate](/guide/train/running-with-heart-rate/).
 
 ## Change your mind
 

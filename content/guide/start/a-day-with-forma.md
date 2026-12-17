@@ -8,6 +8,8 @@ order: 50
 
 There is no long daily checklist. Tell the coach what happened, ask what you need, and get on with your day.
 
+![The coach home screen with your coach brief, training and fuel](app-coach-home.png)
+
 ## In the morning
 
 Check in if you want to. Choose Wrecked, Flat, Normal, Good or Strong. You can also say `I feel 7`.

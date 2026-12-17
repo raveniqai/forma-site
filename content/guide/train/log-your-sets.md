@@ -8,23 +8,15 @@ order: 20
 
 A session can have a simple beginning, middle and end. Ask the coach for the part you need instead of searching through menus.
 
-## Warm up
+## Use three short requests
 
-Say or type `warm up` before you train.
+The warm-up view shows a drawing and instructions for the current movement.
 
-Use the warm-up to ease into movement and pay attention to how you feel. It is not a test of how hard you can go.
+![Warm-up view with a movement drawing and instructions](app-warmup.png)
 
-## Train
-
-Say `start training` when you are ready for the session. Open **Train** from the grid menu if you prefer the full training view.
-
-If the day is not going to plan, tell the coach. `I only have 35 minutes` and `equipment taken?` are useful starting points.
-
-## Cool down
-
-Say `cool down` after the work is done. You can also ask for `stretch` when you want a gentler finish.
-
-There is no need to rush this part. Give yourself a moment before heading back to the rest of the day.
+1. Say or type `warm up` before you train. Use it to ease into movement and pay attention to how you feel. It is not a test of how hard you can go.
+2. Say `start training` when you are ready. Open **Train** from the grid menu if you prefer the full training view. If the day is not going to plan, tell the coach `I only have 35 minutes` or `equipment taken?`.
+3. Say `cool down` after the work is done. You can also ask for `stretch` when you want a gentler finish. Give yourself a moment before heading back to the rest of the day.
 
 ## Keep it comfortable
 
