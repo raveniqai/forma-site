@@ -1,0 +1,106 @@
+<!--
+  TODO-OWNER: screenshots. None are shown on purpose. When real 6.9-inch screenshots exist,
+  add them here with alt text and width/height. Do not use mock-ups that show features the app does not have.
+  TODO-OWNER: when the app is live, set "app_store_url" in site.config.json to the real link and rebuild.
+-->
+<section class="hero">
+  <img class="app-icon" src="{{site}}icon-192.png" width="96" height="96" alt="{{app_name}} uygulama simgesi">
+  <h1>{{app_name}}</h1>
+  <p class="lead">Konuştuğun bir koç. iPhone'unda tek bir sohbet üzerinden antrenman yap, beslen ve ilerlemeni takip et.</p>
+  {{store}}
+  <p><a class="button" href="{{root}}tutorials/">Bir eğitimle başla</a> <a class="button" href="{{root}}guide/">Rehberi oku</a></p>
+  <p class="small">iPhone için. iOS 26 gerektirir.</p>
+</section>
+
+<section>
+  <h2>Gör</h2>
+  <div class="shots">
+    <figure><img src="{{site}}guide/img/coach-hello.png" width="250" height="543" alt="Forma'nın ilk ekranı: koç selam verir ve başlamayı teklif eder" loading="lazy"><figcaption>Bir selamla başlar</figcaption></figure>
+    <figure><img src="{{site}}guide/img/coach-plan-reveal.png" width="250" height="543" alt="Açıklama: günlük kalori ve protein hedefleri, nasıl hesaplandıkları ve ilk antrenman" loading="lazy"><figcaption>Hedeflerin, hesabıyla birlikte</figcaption></figure>
+    <figure><img src="{{site}}guide/img/coach-log-food.png" width="250" height="543" alt="Söyleyerek kaydedilen bir öğün: 107 gram salatalık, porsiyon kontrolleri ve bir Kaydet düğmesiyle" loading="lazy"><figcaption>Söyleyerek yemek kaydet</figcaption></figure>
+    <figure><img src="{{site}}guide/img/coach-training.png" width="250" height="543" alt="Bir antrenman: front squat, 4 setin 1'i, dinlenme zamanlayıcısıyla" loading="lazy"><figcaption>Dinlenmeni sayan antrenman</figcaption></figure>
+    <figure><img src="{{site}}guide/img/coach-chart.png" width="250" height="543" alt="Koç, protein sorusunu yedi günlük bir grafik ve bir hedef çizgisiyle yanıtlar" loading="lazy"><figcaption>Sorduğunda grafikler</figcaption></figure>
+    <figure><img src="{{site}}guide/img/coach-warm-up.png" width="250" height="543" alt="Bacak sallama için geri sayımlı, rehberli bir ısınma" loading="lazy"><figcaption>Rehberli ısınma</figcaption></figure>
+    <figure><img src="{{site}}guide/img/coach-ask-why.png" width="250" height="543" alt="Koç, kalori hedefinin neden o olduğunu açıklar" loading="lazy"><figcaption>Nedenini sor</figcaption></figure>
+  </div>
+  <p class="small">Ekran görüntüleri örnek veriler gösterir.</p>
+</section>
+
+<section>
+  <h2>Tek bir koç ekranı</h2>
+  <p>Konuş ya da yaz. Ne istiyorsan sade kelimelerle sor; önce bir sürü ekranda dolaşmana gerek kalmasın.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Günlük kayıtlar</h3>
+      <ul>
+        <li>Kahvaltı, bir espresso, kreatin ya da kilonu kaydet</li>
+        <li>Antrenmana başla ve yalnızca 35 dakikan olduğunu söyle</li>
+        <li>Isınma, soğuma, masa molası ya da esneme iste</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Kayıtlarından yanıtlar</h3>
+      <ul>
+        <li>Uyku, bench ilerlemesi, kayıtlar ve antrenman hacmi hakkında sor</li>
+        <li>Dinlenme nabzını, vücut yağ oranını ve kalori hedefini kontrol et</li>
+        <li>Yolunda olup olmadığını sor, örüntüleri incele ya da haftanı gözden geçir</li>
+      </ul>
+    </div>
+  </div>
+  <p>Antrenman, Beslenme ve Raporlar sağ üstteki ızgara menüden açılır. Raporlar kısa bir koç özeti ve yolunda kartınla başlar. Tam rapor, tüm İlerleme ekranını açar.</p>
+</section>
+
+<section>
+  <h2>İlk sohbet, bir kurulum labirenti değil</h2>
+  <p>İlk açılış adını, hedefini, boyunu, kilonu, cinsiyetini, doğum tarihini, antrenman günlerini ve nerede antrenman yaptığını sorar. Kalori ve protein hedeflerini ve ilk antrenmanını göstererek biter.</p>
+  <p>Sonrasında aynı koçla konuşmaya devam et. Bir hatırlatma istediğinde <code>ne yapabilirsin</code> diye sor.</p>
+</section>
+
+<section>
+  <h2>Güne sakin bir başlangıç</h2>
+  <p>Nasıl olduğunu Bitkin, Durgun, Normal, İyi ya da Güçlü olarak bildir. Ya da <code>7 hissediyorum</code> de. İstersen isteğe bağlı bir sabah hatırlatması var.</p>
+  <p>Ana ekranında sakin altı sayı durur: bu hafta, protein, kilo, uyku, HRV ve dinlenme nabzı. Birine dokun, grafiği açılsın.</p>
+</section>
+
+<section>
+  <h2>Core ve Power</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Forma Core</h3>
+      <ul>
+        <li>Her şey iPhone'unda</li>
+        <li>Konuşma telefonda tanınır ve hiçbir yere gönderilmez</li>
+        <li>Koç anıları yalnızca telefonda saklanır</li>
+        <li>İsteğe bağlı, yalnızca okumalı Apple Health</li>
+        <li>Kendi özel iCloud'una yedekleme</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Forma Power</h3>
+      <ul>
+        <li>Core'daki her şey</li>
+        <li>Garmin verileri. Diğer saatler Apple Health üzerinden paylaşabilir. Daha fazla doğrudan bağlantı planlanıyor.</li>
+        <li>Serbest sorular ve yemek fikirleri için, onay verildiğinde çalışan çevrimiçi yapay zekâ yardımı</li>
+        <li>Yemek fotoğrafları ve açıklamaları için çevrimiçi yapay zekâ yardımı</li>
+      </ul>
+    </div>
+  </div>
+  <p>Saatinden elde edilen hiçbir şey bir yapay zekâ servisine gönderilmez.</p>
+</section>
+
+<section>
+  <h2>Verilerin senin ellerinde kalır</h2>
+  <p>Koç yalnızca söylediğin birkaç şeyi hatırlar; kaçındığın bir yiyecek, hastalık, seyahat ya da yoğun bir hafta gibi. Bunları Ayarlar altında, Veri ve yedekleme, ardından Koçun hatırladıkları kısmında görüp silebilirsin.</p>
+  <p>Tüm verilerini Ayarlar'dan dışa aktar ya da sil. Yasal ayrıntılar için <a href="{{site}}privacy/">gizlilik politikasının</a> tamamını oku.</p>
+</section>
+
+<section>
+  <h2>Her seferinde biraz öğren</h2>
+  <p><a href="{{root}}tutorials/">Eğitimler</a>; ilk sohbeti, ilk haftanı, sabah bildirimlerini, daha kısa antrenmanları ve raporları kapsar. Eksiksiz <a href="{{root}}guide/">rehber</a>, söyleyebileceğin şeylerin tam bir hile kâğıdını içerir.</p>
+</section>
+
+<section>
+  <h2>Ne olmadığı</h2>
+  <p>{{short_name}} bilgi verir, tıbbi tavsiye vermez. Hedefler, eğilimler ve puanlar tahmindir. Tıbbi kararların için yetkin bir sağlık uzmanına danış.</p>
+  <p>Soruların mı var? <a href="{{root}}support/">Destek</a> sayfasına bak ya da <span class="email">{{support_email}}</span> adresine yaz.</p>
+</section>
