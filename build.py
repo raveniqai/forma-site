@@ -17,6 +17,31 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
 CFG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 TOKEN = re.compile(r"\{\{\s*([a-z_]+)\s*\}\}")
+I18N = ROOT / "i18n"
+LANGS = CFG.get("languages", [])                      # [{"code": "es", "name": "Espa\u00f1ol", "dir": "ltr"}, ...]; English is the source at the site root
+CUR = {"code": "en", "dir": "ltr", "prefix": "", "ui": {}}
+UI = {}
+
+
+def load_ui() -> None:
+    """i18n/<code>/ui.json for every language; a language must carry exactly the English keys (a missing string is a build error)."""
+    UI["en"] = json.loads((I18N / "en" / "ui.json").read_text(encoding="utf-8"))
+    for lg in LANGS:
+        f = I18N / lg["code"] / "ui.json"
+        if not f.exists():
+            sys.exit(f"build error: {f.relative_to(ROOT)} is missing")
+        UI[lg["code"]] = json.loads(f.read_text(encoding="utf-8"))
+        gap = set(UI["en"]) ^ set(UI[lg["code"]])
+        if gap:
+            sys.exit(f"build error: {lg['code']}/ui.json differs from English in keys: {sorted(gap)}")
+
+
+def t(key: str, **kw) -> str:
+    """A UI string in the current language; {name} slots are filled from kw (plain replace, so literal braces are safe)."""
+    v = UI[CUR["code"]][key]
+    for k, x in kw.items():
+        v = v.replace("{" + k + "}", str(x))
+    return v
 
 
 def fill(text: str, extra: dict | None = None, where: str = "") -> str:
@@ -142,12 +167,34 @@ def markdown(src: str, root: str, img_root: str = "") -> tuple[str, str]:
 
 
 # ---------- pages ----------
-def render(page_path: str, title: str, description: str, body: str, root: str, current: str = "", wide: bool = False) -> None:
+def site_root(root: str) -> str:
+    """Relative path to the site root (assets, English legal pages) from a page whose language root is `root`."""
+    return root + "../" if CUR["prefix"] else root
+
+
+def render(page_path: str, title: str, description: str, body: str, root: str, current: str = "", wide: bool = False, alt: bool = True) -> None:
     base = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
+    site = site_root(root)
     nav = []
-    for key, label, href in (("tutorials", "Tutorials", "tutorials/"), ("guide", "Guide", "guide/"), ("support", "Support", "support/"), ("privacy", "Privacy", "privacy/"), ("terms", "Terms", "terms/")):
+    for key, label, href in (("tutorials", t("nav_tutorials"), "tutorials/"), ("guide", t("nav_guide"), "guide/"), ("support", t("nav_support"), "support/"), ("privacy", t("nav_privacy"), "privacy/"), ("terms", t("nav_terms"), "terms/")):
         cur = ' aria-current="page"' if key == current else ""
-        nav.append(f'<a href="{root}{href}"{cur}>{label}</a>')
+        base_ = site if key in ("privacy", "terms") else root
+        nav.append(f'<a href="{base_}{href}"{cur}>{label}</a>')
+    path_url = "" if page_path == "index.html" else page_path.replace("index.html", "")
+    site_url = CFG["site_url"].rstrip("/")
+    alternates = ""
+    if alt and LANGS:
+        codes = [("en", "")] + [(lg["code"], lg["code"] + "/") for lg in LANGS]
+        alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{site_url}/{pre}{path_url}">' for c, pre in codes)
+        alternates += f'\n<link rel="alternate" hreflang="x-default" href="{site_url}/{path_url}">'
+    footer_links = (f'<a href="{root}tutorials/">{t("nav_tutorials")}</a> &middot; <a href="{root}guide/">{t("nav_guide")}</a> &middot; '
+                    f'<a href="{site}privacy/">{t("nav_privacy")}</a> &middot; <a href="{site}terms/">{t("nav_terms")}</a> &middot; <a href="{root}support/">{t("nav_support")}</a>')
+    switch = ""
+    if alt and LANGS:
+        names = [("en", "English", "")] + [(lg["code"], lg["name"], lg["code"] + "/") for lg in LANGS]
+        switch = '<nav class="lang-switch" aria-label="Language">' + "".join(
+            f'<a href="{site}{pre}{path_url}" hreflang="{c}" lang="{c}"' + (' aria-current="true"' if c == CUR["code"] else "") + f'>{html.escape(n)}</a>' for c, n, pre in names) + "</nav>"
+    legal_note = f'\n    <p class="small">{html.escape(t("legal_english_note"))}</p>' if CUR["prefix"] else ""
     page = fill(
         base,
         {
@@ -155,14 +202,26 @@ def render(page_path: str, title: str, description: str, body: str, root: str, c
             "description": html.escape(description, quote=True),
             "content": body,
             "root": root,
+            "site": site,
+            "lang": CUR["code"],
+            "dir": CUR["dir"],
+            "alternates": alternates,
+            "skip": t("skip"),
+            "footer_disclaimer": t("footer_disclaimer"),
+            "footer_links": footer_links,
+            "legal_note": legal_note,
+            "lang_switch": switch,
             "nav": "\n".join(nav),
-            "canonical": CFG["site_url"].rstrip("/") + "/" + ("" if page_path == "index.html" else page_path.replace("index.html", "")),
+            "canonical": site_url + "/" + CUR["prefix"] + path_url,
             "year_note": "",
             "main_class": "wrap wide" if wide else "wrap",
         },
         where="base.html",
     )
-    dest = OUT / page_path
+    if CUR["prefix"] and alt:   # a translated page says so, once, at the top
+        notice = html.escape(t("mt_notice", email="@@EMAIL@@")).replace("@@EMAIL@@", f'<span class="email">{CFG["support_email"]}</span>')
+        page = re.sub(r'(<main id="main"[^>]*>)', lambda m: m.group(1) + f'\n<p class="mt-notice small" role="note">{notice}</p>', page, count=1)
+    dest = OUT / CUR["prefix"] / page_path
     dest.parent.mkdir(parents=True, exist_ok=True)
     # Internal owner notes live in the SOURCE (templates/content) and README, never in the published HTML.
     page = re.sub(r"[ \t]*<!--(?:(?!-->).)*?TODO-OWNER(?:(?!-->).)*?-->[ \t]*\n?", "", page, flags=re.S)
@@ -170,12 +229,15 @@ def render(page_path: str, title: str, description: str, body: str, root: str, c
 
 
 def fragment(name: str, root: str) -> str:
-    extra = {"root": root}
+    extra = {"root": root, "site": site_root(root)}
     if CFG.get("app_store_url"):
-        extra["store"] = f'<a class="button" href="{html.escape(CFG["app_store_url"])}">View on the App Store</a>'
+        extra["store"] = f'<a class="button" href="{html.escape(CFG["app_store_url"])}">{html.escape(t("view_store"))}</a>'
     else:
-        extra["store"] = '<p class="soon"><strong>Coming to the App Store</strong></p>'
-    return fill((ROOT / "templates" / name).read_text(encoding="utf-8"), extra, where=name)
+        extra["store"] = f'<p class="soon"><strong>{html.escape(t("coming_soon"))}</strong></p>'
+    src = ROOT / "templates" / name if CUR["code"] == "en" else I18N / CUR["code"] / "templates" / name
+    if not src.exists():
+        sys.exit(f"build error: {src.relative_to(ROOT)} is missing")
+    return fill(src.read_text(encoding="utf-8"), extra, where=str(src.relative_to(ROOT)))
 
 
 def legal(md_name: str, root: str) -> tuple[str, str]:
@@ -214,7 +276,7 @@ SEARCH_JS = r"""(function () {
       });
       return { p: p, score: score };
     }).filter(function (h) { return h.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 12);
-    if (!hits.length) { var li = document.createElement('li'); li.textContent = 'Nothing found. Try another word.'; out.appendChild(li); return; }
+    if (!hits.length) { var li = document.createElement('li'); li.textContent = box.dataset.none || 'Nothing found. Try another word.'; out.appendChild(li); return; }
     hits.forEach(function (h) {
       var li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('span');
       a.href = box.dataset.root + h.p.url; a.textContent = h.p.title; sm.textContent = ' ' + h.p.summary; sm.className = 'small';
@@ -244,14 +306,19 @@ def build_guide() -> list[str]:
     """Render content/guide into docs/guide. Returns the URLs for the sitemap."""
     if not GUIDE.exists():
         return []
-    sections = json.loads((GUIDE / "sections.json").read_text(encoding="utf-8"))
+    gdir = GUIDE if CUR["code"] == "en" else I18N / CUR["code"] / "guide"
+    if not (gdir / "sections.json").exists():
+        sys.exit(f"build error: {(gdir / 'sections.json').relative_to(ROOT)} is missing")
+    sections = json.loads((gdir / "sections.json").read_text(encoding="utf-8"))
     pages = []
     for sec in sections:
-        d = GUIDE / sec["id"]
+        d = gdir / sec["id"]
         if not d.exists():
             continue
         items = []
         for f in sorted(d.glob("*.md")):
+            if CUR["code"] != "en" and not (GUIDE / sec["id"] / f.name).exists():
+                sys.exit(f"build error: {f.relative_to(ROOT)} has no English original")
             raw = fill(f.read_text(encoding="utf-8"), where=str(f.relative_to(ROOT)))
             meta, body = front_matter(raw, str(f.relative_to(ROOT)))
             left = re.findall(r"\[VERIFY[^\]]*\]|TODO|\[bracket\]", body)
@@ -263,11 +330,16 @@ def build_guide() -> list[str]:
             pages.append({"section": sec, "slug": stem, "meta": meta, "body": body, "url": f"guide/{sec['id']}/{stem}/"})
     if not pages:
         return []
+    if CUR["code"] != "en":
+        missing = [f"{sec['id']}/{f.name}" for sec in json.loads((GUIDE / "sections.json").read_text(encoding="utf-8"))
+                   for f in sorted((GUIDE / sec["id"]).glob("*.md")) if not (gdir / sec["id"] / f.name).exists()]
+        if missing:
+            sys.exit(f"build error: {CUR['code']} guide lacks {len(missing)} page(s): {missing[:5]}")
     app = CFG["app_name"]
     root_for = lambda depth: "../" * depth
 
     def sidebar(current_url: str, root: str) -> str:
-        out = ['<details class="guide-menu" open><summary>Browse the guide</summary>', '<div class="guide-nav" role="navigation" aria-label="Guide">', f'<a class="guide-home" href="{root}guide/">All topics</a>']
+        out = [f'<details class="guide-menu" open><summary>{html.escape(t("guide_browse"))}</summary>', f'<div class="guide-nav" role="navigation" aria-label="{html.escape(t("nav_guide"))}">', f'<a class="guide-home" href="{root}guide/">{html.escape(t("guide_all_topics"))}</a>']
         for sec in sections:
             mine = [p for p in pages if p["section"]["id"] == sec["id"]]
             if not mine:
@@ -283,23 +355,25 @@ def build_guide() -> list[str]:
 
     index_rows = []
     for i, p in enumerate(pages):
-        root = root_for(4)
-        title, body_html = markdown(p["body"], root, img_root=root + "guide/img/")
+        root = root_for(3)   # guide/<section>/<page>/index.html is three folders deep
+        site = site_root(root)
+        title, body_html = markdown(p["body"], root, img_root=site + "guide/img/")
         h2s = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
         toc = ""
         if len(h2s) > 2:
-            toc = '<div class="on-page" role="navigation" aria-label="On this page"><strong>On this page</strong><ul>' + "".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in h2s) + "</ul></div>"
+            toc = '<div class="on-page" role="navigation" aria-label="{html.escape(t("guide_on_this_page"))}"><strong>{html.escape(t("guide_on_this_page"))}</strong><ul>' + "".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in h2s) + "</ul></div>"
         prev_ = pages[i - 1] if i > 0 else None
         next_ = pages[i + 1] if i + 1 < len(pages) else None
-        pager = '<div class="pager" role="navigation" aria-label="Previous and next">'
-        pager += f'<a rel="prev" href="{root}{prev_["url"]}">&larr; {html.escape(prev_["meta"]["title"])}</a>' if prev_ else "<span></span>"
-        pager += f'<a rel="next" href="{root}{next_["url"]}">{html.escape(next_["meta"]["title"])} &rarr;</a>' if next_ else "<span></span>"
+        pager = f'<div class="pager" role="navigation" aria-label="{html.escape(t("guide_prev_next"))}">'
+        pager += f'<a rel="prev" href="{root}{prev_["url"]}">{"&rarr;" if CUR["dir"] == "rtl" else "&larr;"} {html.escape(prev_["meta"]["title"])}</a>' if prev_ else "<span></span>"
+        pager += f'<a rel="next" href="{root}{next_["url"]}">{html.escape(next_["meta"]["title"])} {"&larr;" if CUR["dir"] == "rtl" else "&rarr;"}</a>' if next_ else "<span></span>"
         pager += "</div>"
-        article = (f'<article class="prose guide-page"><p class="crumb"><a href="{root}guide/">Guide</a> &rsaquo; {html.escape(p["section"]["title"])}</p>'
+        feedback = html.escape(t("guide_feedback", email="@@EMAIL@@")).replace("@@EMAIL@@", '<span class="email">' + CFG["support_email"] + '</span>')
+        article = (f'<article class="prose guide-page"><p class="crumb"><a href="{root}guide/">{html.escape(t("guide_crumb"))}</a> &rsaquo; {html.escape(p["section"]["title"])}</p>'
                    f'<h1>{html.escape(p["meta"]["title"])}</h1><p class="lead-in">{inline(p["meta"]["summary"], root)}</p>{toc}{body_html}'
-                   f'<p class="small">Something unclear or missing? Write to <span class="email">{CFG["support_email"]}</span> and say which page.</p>{pager}</article>')
-        page_html = f'<div class="guide-layout">{sidebar(p["url"], root)}{article}</div><script src="{root}guide/search.js" defer></script>'
-        render(p["url"] + "index.html", f"{p['meta']['title']} - {app} guide", p["meta"]["summary"], page_html, root, "guide", wide=True)
+                   f'<p class="small">{feedback}</p>{pager}</article>')
+        page_html = f'<div class="guide-layout">{sidebar(p["url"], root)}{article}</div><script src="{site}guide/search.js" defer></script>'
+        render(p["url"] + "index.html", f"{p['meta']['title']} - {app} {t('guide_title_suffix')}", p["meta"]["summary"], page_html, root, "guide", wide=True)
         plain = re.sub(r"<[^>]+>", " ", body_html)
         plain = re.sub(r"\s+", " ", html.unescape(plain)).lower()
         index_rows.append({"title": p["meta"]["title"], "summary": p["meta"]["summary"], "url": p["url"], "text": plain})
@@ -313,46 +387,52 @@ def build_guide() -> list[str]:
             continue
         lis = "".join(f'<li><a href="{root}{p["url"]}">{html.escape(p["meta"]["title"])}</a><span class="small"> {inline(p["meta"]["summary"], root)}</span></li>' for p in mine)
         cards.append(f'<section class="card guide-card" id="{sec["id"]}"><h2>{html.escape(sec["title"])}</h2><p class="small">{html.escape(sec.get("blurb", ""))}</p><ul class="guide-list">{lis}</ul></section>')
-    home = (f'<article class="prose"><h1>{html.escape(app)} guide</h1><p class="lead-in">A coach you talk to. Learn how to speak or type to {html.escape(CFG["short_name"])}, '
-            f'open Train, Fuel and Reports from the grid menu, and stay in control of your data. Start with the <a href="{root}tutorials/">short tutorials</a>, or browse every topic below.</p>'
-            f'<label class="search"><span>Search the guide</span><input id="guide-search" type="search" placeholder="for example: breakfast, sleep, backup" autocomplete="off" data-index="{root}guide/search.json" data-root="{root}"></label>'
-            f'<ul id="guide-results" class="results" aria-live="polite"></ul>{"".join(cards)}</article><script src="{root}guide/search.js" defer></script>')
-    render("guide/index.html", f"{app} guide: a coach you talk to", f"A plain-language guide to talking or typing to {app}, training, food, reports and privacy.", home, root, "guide", wide=True)
-    (OUT / "guide").mkdir(exist_ok=True)
-    (OUT / "guide" / "search.json").write_text(json.dumps(index_rows, ensure_ascii=False), encoding="utf-8")
-    (OUT / "guide" / "search.js").write_text(SEARCH_JS, encoding="utf-8")
-    if (GUIDE / "img").exists():
-        shutil.copytree(GUIDE / "img", OUT / "guide" / "img")
-    return ["guide/"] + [p["url"] for p in pages]
+    site = site_root(root)
+    home = (f'<article class="prose"><h1>{html.escape(app)} {html.escape(t("guide_title_suffix"))}</h1><p class="lead-in">{t("guide_home_lead", short=html.escape(CFG["short_name"]), root=root)}</p>'
+            f'<label class="search"><span>{html.escape(t("guide_search_label"))}</span><input id="guide-search" type="search" placeholder="{html.escape(t("guide_search_placeholder"), quote=True)}" autocomplete="off" data-index="{root}guide/search.json" data-root="{root}" data-none="{html.escape(t("guide_search_none"), quote=True)}"></label>'
+            f'<ul id="guide-results" class="results" aria-live="polite"></ul>{"".join(cards)}</article><script src="{site}guide/search.js" defer></script>')
+    render("guide/index.html", t("guide_home_title", app=app), t("guide_home_desc", app=app), home, root, "guide", wide=True)
+    (OUT / CUR["prefix"] / "guide").mkdir(parents=True, exist_ok=True)
+    (OUT / CUR["prefix"] / "guide" / "search.json").write_text(json.dumps(index_rows, ensure_ascii=False), encoding="utf-8")
+    if CUR["code"] == "en":
+        (OUT / "guide" / "search.js").write_text(SEARCH_JS, encoding="utf-8")
+        if (GUIDE / "img").exists():
+            shutil.copytree(GUIDE / "img", OUT / "guide" / "img")
+    return [CUR["prefix"] + "guide/"] + [CUR["prefix"] + p["url"] for p in pages]
+
+
+def build_language(code: str) -> list[str]:
+    """Home, tutorials, support and the whole guide in one language. English also gets the legal pages and the 404."""
+    lg = next((x for x in LANGS if x["code"] == code), {"code": "en", "dir": "ltr"})
+    CUR.update(code=code, dir=lg.get("dir", "ltr"), prefix="" if code == "en" else code + "/")
+    app = CFG["app_name"]
+    render("index.html", t("home_title", app=app), t("home_desc", app=app), fragment("index.html", "./"), "./")
+    render("tutorials/index.html", t("tutorials_title", app=app), t("tutorials_desc", app=app), fragment("tutorials.html", "../"), "../", "tutorials")
+    render("support/index.html", t("support_title", app=app), t("support_desc", app=app), fragment("support.html", "../"), "../", "support")
+    urls = [CUR["prefix"], CUR["prefix"] + "tutorials/", CUR["prefix"] + "support/"] + build_guide()
+    if code == "en":
+        for key, md in (("privacy", "privacy.md"), ("terms", "terms.md")):
+            title, body = legal(md, "../")
+            head = f'<h1>{html.escape(title)}</h1>'
+            # the "Last updated" paragraph is the first <p>; give it a class for styling
+            body = body.replace("<p>Last updated:", '<p class="updated">Last updated:', 1)
+            desc = {"privacy": f"How {app} handles your data: no accounts, no analytics, data on your phone.",
+                    "terms": f"The terms for using {app}, including the subscription and the medical disclaimer."}[key]
+            render(f"{key}/index.html", f"{title} - {app}", desc, f'<article class="prose">\n{head}\n{body}\n</article>', "../", key, alt=False)
+            urls.append(f"{key}/")
+        render("404.html", t("notfound_title", app=app), t("notfound_desc"), fragment("404.html", "/"), "/", alt=False)
+    return urls
 
 
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    app = CFG["app_name"]
-
-    render("index.html", f"{app}: a coach you talk to",
-           f"{app} is a coach you talk to about training, food and progress. Speak or type on your iPhone, with Core on your phone and optional Power extras.",
-           fragment("index.html", "./"), "./")
-    render("tutorials/index.html", f"Tutorials - {app}",
-           f"Short tutorials for {app}: a coach you talk to. Start with setup, your first week, everyday requests and reports.",
-           fragment("tutorials.html", "../"), "../", "tutorials")
-
-    for key, md in (("privacy", "privacy.md"), ("terms", "terms.md")):
-        title, body = legal(md, "../")
-        head = f'<h1>{html.escape(title)}</h1>'
-        # the "Last updated" paragraph is the first <p>; give it a class for styling
-        body = body.replace("<p>Last updated:", '<p class="updated">Last updated:', 1)
-        desc = {"privacy": f"How {app} handles your data: no accounts, no analytics, data on your phone.",
-                "terms": f"The terms for using {app}, including the subscription and the medical disclaimer."}[key]
-        render(f"{key}/index.html", f"{title} - {app}", desc, f'<article class="prose">\n{head}\n{body}\n</article>', "../", key)
-
-    render("support/index.html", f"Support - {app}", f"How to contact support for {app}, and answers to common questions.",
-           fragment("support.html", "../"), "../", "support")
-
-    guide_urls = build_guide()
-    render("404.html", f"Page not found - {app}", "This page does not exist.", fragment("404.html", "/"), "/")
+    load_ui()
+    all_urls = build_language("en")
+    for lg in LANGS:
+        all_urls += build_language(lg["code"])
+    CUR.update(code="en", dir="ltr", prefix="")
 
     # static files
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
@@ -363,7 +443,7 @@ def main() -> None:
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     base = CFG["site_url"].rstrip("/")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
-    urls = ["", "tutorials/", "support/", "privacy/", "terms/"] + guide_urls
+    urls = all_urls
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{base}/{u}</loc><lastmod>{CFG['effective_date']}</lastmod></url>\n" for u in urls)

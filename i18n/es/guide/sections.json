@@ -1,0 +1,47 @@
+[
+ {
+  "id": "start",
+  "title": "Empieza aquí",
+  "blurb": "Conoce a tu entrenador, termina la primera conversación y asienta tu primera semana."
+ },
+ {
+  "id": "eat",
+  "title": "Comer",
+  "blurb": "Registra la comida hablando o escribiendo, entiende tus objetivos y repasa tu semana."
+ },
+ {
+  "id": "train",
+  "title": "Entrenar",
+  "blurb": "Empieza sesiones, adáptalas al tiempo y al material, y hazle un hueco a la movilidad."
+ },
+ {
+  "id": "progress",
+  "title": "Progreso",
+  "blurb": "Informes, las seis cifras de inicio, tendencias del cuerpo, fuerza y recuperación."
+ },
+ {
+  "id": "coaches",
+  "title": "Tu entrenador",
+  "blurb": "Una chuleta, registros matutinos, contexto útil y repasos semanales."
+ },
+ {
+  "id": "power",
+  "title": "Forma Power",
+  "blurb": "Datos de Garmin opcionales y ayuda de IA online para preguntas y comidas."
+ },
+ {
+  "id": "data",
+  "title": "Tus datos",
+  "blurb": "Privacidad de la voz, Apple Health, copia de seguridad privada en iCloud, exportación y borrado."
+ },
+ {
+  "id": "help",
+  "title": "Ayuda",
+  "blurb": "Cuando una petición, un recordatorio, la sincronización del reloj o la copia de seguridad no funcionan como esperabas."
+ },
+ {
+  "id": "your-way",
+  "title": "Regístralo a tu manera",
+  "blurb": "Elige voz, texto o pantallas completas, y construye una rutina que encaje con tu objetivo."
+ }
+]

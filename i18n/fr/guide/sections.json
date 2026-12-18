@@ -1,0 +1,47 @@
+[
+ {
+  "id": "start",
+  "title": "Commencez ici",
+  "blurb": "Faites connaissance avec votre coach, terminez la première conversation et installez-vous dans votre première semaine."
+ },
+ {
+  "id": "eat",
+  "title": "Manger",
+  "blurb": "Notez vos aliments en parlant ou en tapant, comprenez vos objectifs et faites le point sur votre semaine."
+ },
+ {
+  "id": "train",
+  "title": "Entraînement",
+  "blurb": "Lancez vos séances, adaptez-vous au temps et à l'équipement, et faites de la place pour la mobilité."
+ },
+ {
+  "id": "progress",
+  "title": "Progression",
+  "blurb": "Les rapports, les six chiffres de l'accueil, les tendances corporelles, la force et la récupération."
+ },
+ {
+  "id": "coaches",
+  "title": "Votre coach",
+  "blurb": "Un aide-mémoire, les bilans du matin, du contexte utile et des revues de semaine."
+ },
+ {
+  "id": "power",
+  "title": "Forma Power",
+  "blurb": "Données Garmin optionnelles et aide en ligne par IA pour les questions et les repas."
+ },
+ {
+  "id": "data",
+  "title": "Vos données",
+  "blurb": "Confidentialité de la voix, Apple Health, sauvegarde iCloud privée, exportation et suppression."
+ },
+ {
+  "id": "help",
+  "title": "Aide",
+  "blurb": "Quand une demande, une relance, la synchronisation de la montre ou la sauvegarde ne fonctionne pas comme prévu."
+ },
+ {
+  "id": "your-way",
+  "title": "Suivez à votre façon",
+  "blurb": "Choisissez la voix, le texte ou les écrans complets, et construisez une routine adaptée à votre objectif."
+ }
+]

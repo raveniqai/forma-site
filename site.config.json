@@ -10,5 +10,27 @@
   "support_email_note": "Confirmed by the owner 2026-10-27 (Cloudflare Email Routing forwards support@raveniq.ai to the owner's inbox). Keep the same address in Forma/App/LegalLinks.swift.",
   "effective_date": "2026-11-04",
   "app_store_url": null,
-  "app_store_note": "Leave null until the real App Store link exists. While null, the site says 'Coming to the App Store' and shows no badge or link."
+  "app_store_note": "Leave null until the real App Store link exists. While null, the site says 'Coming to the App Store' and shows no badge or link.",
+  "languages": [
+    {
+      "code": "es",
+      "name": "Español",
+      "dir": "ltr"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "dir": "ltr"
+    },
+    {
+      "code": "tr",
+      "name": "Türkçe",
+      "dir": "ltr"
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "dir": "rtl"
+    }
+  ]
 }

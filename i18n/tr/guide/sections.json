@@ -1,0 +1,47 @@
+[
+ {
+  "id": "start",
+  "title": "Buradan başla",
+  "blurb": "Koçunla tanış, ilk konuşmayı bitir ve ilk haftana yumuşak bir başlangıç yap."
+ },
+ {
+  "id": "eat",
+  "title": "Beslenme",
+  "blurb": "Konuşarak ya da yazarak yemek kaydet, hedeflerini anla ve haftanı gözden geçir."
+ },
+ {
+  "id": "train",
+  "title": "Antrenman",
+  "blurb": "Antrenman başlat, zamana ve ekipmana uy ve esnemeyle hareketliliğe yer aç."
+ },
+ {
+  "id": "progress",
+  "title": "Gelişim",
+  "blurb": "Analizler, ana ekrandaki altı sayı, vücut eğilimleri, güç ve toparlanma."
+ },
+ {
+  "id": "coaches",
+  "title": "Koçun",
+  "blurb": "Bir kopya kâğıdı, sabah check-in'leri, işine yarayan bağlam ve haftalık gözden geçirmeler."
+ },
+ {
+  "id": "power",
+  "title": "Forma Power",
+  "blurb": "İsteğe bağlı Garmin verisi ve sorular ile öğünler için çevrim içi yapay zekâ yardımı."
+ },
+ {
+  "id": "data",
+  "title": "Verilerin",
+  "blurb": "Ses gizliliği, Apple Health, özel iCloud yedeklemesi, dışa aktarma ve silme."
+ },
+ {
+  "id": "help",
+  "title": "Yardım",
+  "blurb": "Bir istek, dürtü, saat senkronu ya da yedekleme beklendiği gibi çalışmadığında."
+ },
+ {
+  "id": "your-way",
+  "title": "Kendi tarzında takip et",
+  "blurb": "Ses, yazı ya da tam ekranlar arasından seç ve hedefine uyan bir rutin oluştur."
+ }
+]
