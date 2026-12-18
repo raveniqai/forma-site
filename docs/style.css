@@ -130,3 +130,4 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
 [dir="rtl"] .skip { left: auto; right: -999px; }
 [dir="rtl"] .skip:focus { right: 0; }
 [dir="rtl"] code, [dir="rtl"] .email { direction: ltr; unicode-bidi: embed; }
+.mt-notice { border-inline-start: 4px solid var(--accent); background: var(--surface); border-radius: 8px; padding: .5rem .9rem; margin: 0 0 1rem; }

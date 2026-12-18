@@ -29,5 +29,6 @@
   "notfound_title": "الصفحة غير موجودة - {app}",
   "notfound_desc": "هذه الصفحة غير موجودة.",
   "coming_soon": "قريبًا على App Store",
-  "view_store": "عرض على App Store"
+  "view_store": "عرض على App Store",
+  "mt_notice": "تُرجمت هذه الصفحة بمساعدة الذكاء الاصطناعي. إذا بدا شيء غير صحيح، يُرجى مراسلتنا على {email}."
 }

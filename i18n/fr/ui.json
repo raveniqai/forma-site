@@ -29,5 +29,6 @@
   "notfound_title": "Page introuvable - {app}",
   "notfound_desc": "Cette page n'existe pas.",
   "coming_soon": "Bientôt sur l'App Store",
-  "view_store": "Voir sur l'App Store"
+  "view_store": "Voir sur l'App Store",
+  "mt_notice": "Cette page a été traduite avec l'aide de l'IA. Si quelque chose semble incorrect, écrivez-nous à {email}."
 }

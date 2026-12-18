@@ -29,5 +29,6 @@
   "notfound_title": "Sayfa bulunamadı - {app}",
   "notfound_desc": "Bu sayfa mevcut değil.",
   "coming_soon": "App Store'da yakında",
-  "view_store": "App Store'da görüntüle"
+  "view_store": "App Store'da görüntüle",
+  "mt_notice": "Bu sayfa yapay zekâ yardımıyla çevrildi. Yanlış okunan bir yer görürsen lütfen {email} adresine yaz."
 }

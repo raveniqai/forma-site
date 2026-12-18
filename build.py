@@ -218,6 +218,9 @@ def render(page_path: str, title: str, description: str, body: str, root: str, c
         },
         where="base.html",
     )
+    if CUR["prefix"] and alt:   # a translated page says so, once, at the top
+        notice = html.escape(t("mt_notice", email="@@EMAIL@@")).replace("@@EMAIL@@", f'<span class="email">{CFG["support_email"]}</span>')
+        page = re.sub(r'(<main id="main"[^>]*>)', lambda m: m.group(1) + f'\n<p class="mt-notice small" role="note">{notice}</p>', page, count=1)
     dest = OUT / CUR["prefix"] / page_path
     dest.parent.mkdir(parents=True, exist_ok=True)
     # Internal owner notes live in the SOURCE (templates/content) and README, never in the published HTML.
